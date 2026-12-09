@@ -1,3 +1,11 @@
+"""Scene-Locked: The Milo Animation Formula — write it to /output/entry.txt.
+
+The formula locks four things so AI animation of Milo the Orange Cat
+and the Rain Lantern holds scene after scene: the character, the prop,
+the sound, and the visual style — plus a per-scene check that sends any
+drifting scene back for regeneration instead of editing the formula.
+"""
+
 import os
 
 ENTRY = (
@@ -5,8 +13,14 @@ ENTRY = (
 )
 
 
+def validate(text):
+    """The gate: UTF-8 text of 1 to 1000 characters, not only whitespace."""
+    assert 1 <= len(text) <= 1000, f"entry is {len(text)} characters"
+    assert text.strip(), "entry must not be only whitespace"
+
+
 def main():
-    assert 1 <= len(ENTRY) <= 1000, f"entry is {len(ENTRY)} characters"
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
